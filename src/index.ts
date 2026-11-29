@@ -5,3 +5,5 @@
  */
 
 export { ActiveRecordModule } from './active-record.module';
+export { RuleValidator } from './rule-validator';
+export { type IRuleViolation } from './rule-validator.interfaces';
