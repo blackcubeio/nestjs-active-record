@@ -12001,6 +12001,4047 @@
             }
         ]
     },
+    "exactLength": {
+        "definition": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 5
+        },
+        "required": false,
+        "rules": [
+            "StringValue",
+            "Length"
+        ],
+        "cases": [
+            {
+                "value": null,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": true,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": false,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 0,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -1,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 2,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 12,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1.5,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -0.5,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": " ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "  x  ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "abc",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "2",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "12",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": " 12 ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1.5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1e3",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "+5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "-5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0x1A",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "true",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "false",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "yes",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": [],
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": [
+                    "a"
+                ],
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": {
+                    "a": 1
+                },
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "\n",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "\t ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc\n",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ab",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abcde",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "abcdef",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "é",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "éé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ééééé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a\nb",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ABC",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a/b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "requiredExactLength": {
+        "definition": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 5
+        },
+        "required": true,
+        "rules": [
+            "Required",
+            "StringValue",
+            "Length"
+        ],
+        "cases": [
+            {
+                "value": null,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P cannot be blank."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. null given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": true,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": false,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 0,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -1,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 2,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 12,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1.5,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -0.5,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "",
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P cannot be blank."
+                        ]
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": " ",
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P cannot be blank."
+                        ]
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "  x  ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "abc",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "2",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "12",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": " 12 ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1.5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1e3",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "+5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "-5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0x1A",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "true",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "false",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "yes",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": [],
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P cannot be blank."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": [
+                    "a"
+                ],
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": {
+                    "a": 1
+                },
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "\n",
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P cannot be blank."
+                        ]
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "\t ",
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P cannot be blank."
+                        ]
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc\n",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ab",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abcde",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "abcdef",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "é",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "éé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ééééé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a\nb",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ABC",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a/b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 5 characters."
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "exactlyOneCharacter": {
+        "definition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+        },
+        "required": false,
+        "rules": [
+            "StringValue",
+            "Length"
+        ],
+        "cases": [
+            {
+                "value": null,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": true,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": false,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 0,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -1,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 2,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 12,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1.5,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -0.5,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": " ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "  x  ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "2",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "12",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": " 12 ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1.5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1e3",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "+5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "-5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0x1A",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "true",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "false",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "yes",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": [],
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": [
+                    "a"
+                ],
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": {
+                    "a": 1
+                },
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "\n",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "\t ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc\n",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "ab",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abcde",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abcdef",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "é",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "éé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": "😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ééééé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a\nb",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ABC",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a/b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1 character."
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "exactlyThousandCharacters": {
+        "definition": {
+            "type": "string",
+            "minLength": 1000,
+            "maxLength": 1000
+        },
+        "required": false,
+        "rules": [
+            "StringValue",
+            "Length"
+        ],
+        "cases": [
+            {
+                "value": null,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": true,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": false,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 0,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -1,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 2,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 12,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1.5,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -0.5,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": " ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "  x  ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "2",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "12",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": " 12 ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1.5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1e3",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "+5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "-5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0x1A",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "true",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "false",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "yes",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": [],
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": [
+                    "a"
+                ],
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": {
+                    "a": 1
+                },
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "\n",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "\t ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc\n",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ab",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abcde",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abcdef",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "é",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "éé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ééééé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a\nb",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ABC",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a/b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 1,000 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            }
+        ]
+    },
+    "noCharacter": {
+        "definition": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 0
+        },
+        "required": false,
+        "rules": [
+            "StringValue",
+            "Length"
+        ],
+        "cases": [
+            {
+                "value": null,
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": true,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": false,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. bool given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 0,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -1,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 2,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 12,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. int given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": 1.5,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": -0.5,
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. float given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": " ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "  x  ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "2",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "12",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": " 12 ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1.5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "1e3",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "+5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "-5",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "0x1A",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "true",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "false",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "yes",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": [],
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": true,
+                        "messages": []
+                    }
+                ]
+            },
+            {
+                "value": [
+                    "a"
+                ],
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": {
+                    "a": 1
+                },
+                "verdicts": [
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string."
+                        ]
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must be a string. array given."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "\n",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "\t ",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc\n",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ab",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abcde",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abcdef",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "é",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "éé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ééééé",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "😀😀😀😀😀😀",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a\nb",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "ABC",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a/b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "abc1",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            },
+            {
+                "value": "a b",
+                "verdicts": [
+                    {
+                        "valid": true,
+                        "messages": []
+                    },
+                    {
+                        "valid": false,
+                        "messages": [
+                            "P must contain exactly 0 characters."
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
     "pattern": {
         "definition": {
             "type": "string",
