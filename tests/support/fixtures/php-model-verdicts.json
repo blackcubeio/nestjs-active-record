@@ -1,0 +1,2112 @@
+[
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testValidatorValidatesRequiredFieldWithValue",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}, \"required\": [\"name\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": "John"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "name": "John"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testValidatorFailsWhenRequiredFieldIsEmpty",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}, \"required\": [\"name\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": ""
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "name": ""
+                },
+                "errors": {
+                    "name": [
+                        "Name cannot be blank."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testValidatorFailsWhenRequiredFieldIsMissing",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}, \"required\": [\"name\"]}",
+        "steps": [
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "name": null
+                },
+                "errors": {
+                    "name": [
+                        "Name cannot be blank.",
+                        "Name must be a string."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testStringValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": "John"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "name": "John"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testIntegerValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 150}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "age": 25
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "age": 25
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testIntegerValidationFailsBelowMin",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\", \"minimum\": 0}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "age": -5
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "age": -5
+                },
+                "errors": {
+                    "age": [
+                        "Age must be no less than 0."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testIntegerValidationFailsAboveMax",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\", \"maximum\": 150}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "age": 200
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "age": 200
+                },
+                "errors": {
+                    "age": [
+                        "Age must be no greater than 150."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testNumberValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"price\": {\"type\": \"number\", \"minimum\": 0}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "price": 19.99
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "price": 19.99
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testNumberValidationFailsBelowMin",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"price\": {\"type\": \"number\", \"minimum\": 0}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "price": -10.5
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "price": -10.5
+                },
+                "errors": {
+                    "price": [
+                        "Price must be no less than 0."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testBooleanValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"active\": {\"type\": \"boolean\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "active": true
+                }
+            ],
+            [
+                "validate",
+                true
+            ],
+            [
+                "set",
+                {
+                    "active": false
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "active": true
+                },
+                "errors": {}
+            },
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "active": false
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testEnumValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"status\": {\"type\": \"string\", \"enum\": [\"draft\", \"published\", \"archived\"]}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "status": "published"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "status": "published"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testEnumValidationFails",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"status\": {\"type\": \"string\", \"enum\": [\"draft\", \"published\", \"archived\"]}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "status": "invalid"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "status": "invalid"
+                },
+                "errors": {
+                    "status": [
+                        "Status is not in the list of acceptable values."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testEmailValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"email\": {\"type\": \"string\", \"format\": \"email\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "email": "test@example.com"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "email": "test@example.com"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testEmailValidationFails",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"email\": {\"type\": \"string\", \"format\": \"email\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "email": "not-an-email"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "email": "not-an-email"
+                },
+                "errors": {
+                    "email": [
+                        "Email is not a valid email address."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testUrlValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"website\": {\"type\": \"string\", \"format\": \"uri\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "website": "https://example.com"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "website": "https://example.com"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testUrlValidationFails",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"website\": {\"type\": \"string\", \"format\": \"uri\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "website": "not-a-url"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "website": "not-a-url"
+                },
+                "errors": {
+                    "website": [
+                        "Website is not a valid URL."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testIpv4ValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"ip\": {\"type\": \"string\", \"format\": \"ipv4\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "ip": "192.168.1.1"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "ip": "192.168.1.1"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testIpv4ValidationFailsWithIpv6",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"ip\": {\"type\": \"string\", \"format\": \"ipv4\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "ip": "::1"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "ip": "::1"
+                },
+                "errors": {
+                    "ip": [
+                        "Ip must not be an IPv6 address."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testIpv6ValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"ip\": {\"type\": \"string\", \"format\": \"ipv6\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "ip": "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "ip": "2001:0db8:85a3:0000:0000:8a2e:0370:7334"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testLengthValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 10}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": "John"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "name": "John"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testLengthValidationFailsTooShort",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\", \"minLength\": 3}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": "AB"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "name": "AB"
+                },
+                "errors": {
+                    "name": [
+                        "Name must contain at least 3 characters."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testLengthValidationFailsTooLong",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\", \"maxLength\": 5}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": "TooLongName"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "name": "TooLongName"
+                },
+                "errors": {
+                    "name": [
+                        "Name must contain at most 5 characters."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testExactLengthValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"zip\": {\"type\": \"string\", \"minLength\": 5, \"maxLength\": 5}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "zip": "75001"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "zip": "75001"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testExactLengthValidationFails",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"zip\": {\"type\": \"string\", \"minLength\": 5, \"maxLength\": 5}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "zip": "7500"
+                }
+            ],
+            [
+                "validate",
+                false
+            ],
+            [
+                "set",
+                {
+                    "zip": "750011"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "zip": "7500"
+                },
+                "errors": {
+                    "zip": [
+                        "Zip must contain exactly 5 characters."
+                    ]
+                }
+            },
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "zip": "750011"
+                },
+                "errors": {
+                    "zip": [
+                        "Zip must contain exactly 5 characters."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testPatternValidationPasses",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"code\": {\"type\": \"string\", \"pattern\": \"^[A-Z]{3}[0-9]{3}$\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "code": "ABC123"
+                }
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "code": "ABC123"
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "JsonSchemaRuleMapperCest",
+        "name": "testPatternValidationFails",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"code\": {\"type\": \"string\", \"pattern\": \"^[A-Z]{3}[0-9]{3}$\"}}}",
+        "steps": [
+            [
+                "set",
+                {
+                    "code": "invalid"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "code": "invalid"
+                },
+                "errors": {
+                    "code": [
+                        "Code is invalid."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "ElasticRulesManagerCest",
+        "name": "testValidationPassesWithRequiredFieldsFilled",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}, \"email\": {\"type\": \"string\", \"format\": \"email\"}, \"age\": {\"type\": \"integer\"}}, \"required\": [\"name\", \"email\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": "John Doe",
+                    "email": "john@example.com",
+                    "age": 30
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "name": "John Doe",
+                    "email": "john@example.com",
+                    "age": 30
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "ElasticRulesManagerCest",
+        "name": "testValidationFailsWhenRequiredFieldIsNull",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}, \"email\": {\"type\": \"string\", \"format\": \"email\"}, \"age\": {\"type\": \"integer\"}}, \"required\": [\"name\", \"email\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": "John Doe",
+                    "email": "john@example.com"
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "set",
+                {
+                    "name": null
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "name": null,
+                    "email": "john@example.com",
+                    "age": null
+                },
+                "errors": {
+                    "name": [
+                        "Name cannot be blank.",
+                        "Name must be a string."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "ElasticRulesManagerCest",
+        "name": "testValidationFailsWhenRequiredFieldIsEmptyString",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}, \"email\": {\"type\": \"string\", \"format\": \"email\"}, \"age\": {\"type\": \"integer\"}}, \"required\": [\"name\", \"email\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": "John Doe",
+                    "email": "john@example.com"
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "set",
+                {
+                    "name": ""
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "name": "",
+                    "email": "john@example.com",
+                    "age": null
+                },
+                "errors": {
+                    "name": [
+                        "Name cannot be blank."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "ElasticRulesManagerCest",
+        "name": "testValidationFailsWhenEmailFormatIsInvalid",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}, \"email\": {\"type\": \"string\", \"format\": \"email\"}, \"age\": {\"type\": \"integer\"}}, \"required\": [\"name\", \"email\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "name": "John Doe",
+                    "email": "not-an-email"
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "name": "John Doe",
+                    "email": "not-an-email",
+                    "age": null
+                },
+                "errors": {
+                    "email": [
+                        "Email is not a valid email address."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "ArticleElasticCest",
+        "name": "testValidationPassesWithValidData",
+        "model": "Article",
+        "schema": "{\"type\": \"object\", \"properties\": {\"author\": {\"type\": \"string\", \"minLength\": 2}, \"rating\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 5}}, \"required\": [\"author\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "author": "Valid Author",
+                    "rating": 5
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "author": "Valid Author",
+                    "rating": 5
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "ArticleElasticCest",
+        "name": "testValidationFailsWithInvalidRating",
+        "model": "Article",
+        "schema": "{\"type\": \"object\", \"properties\": {\"author\": {\"type\": \"string\", \"minLength\": 2}, \"rating\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 5}}, \"required\": [\"author\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "author": "Author",
+                    "rating": 10
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "author": "Author",
+                    "rating": 10
+                },
+                "errors": {
+                    "rating": [
+                        "Rating must be no greater than 5."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "ArticleElasticCest",
+        "name": "testValidationFailsWithMissingRequiredAuthor",
+        "model": "Article",
+        "schema": "{\"type\": \"object\", \"properties\": {\"author\": {\"type\": \"string\", \"minLength\": 2}, \"rating\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 5}}, \"required\": [\"author\"]}",
+        "steps": [
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "author": null,
+                    "rating": null
+                },
+                "errors": {
+                    "author": [
+                        "Author cannot be blank.",
+                        "Author must be a string.",
+                        "Author must be a string. null given."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "ProductElasticCest",
+        "name": "testValidationPassesWithValidData",
+        "model": "Product",
+        "schema": "{\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 20}, \"price\": {\"type\": \"number\", \"minimum\": 0}, \"inStock\": {\"type\": \"boolean\"}}, \"required\": [\"sku\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "sku": "VAL-001",
+                    "price": 49.99,
+                    "inStock": true
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "sku": "VAL-001",
+                    "price": 49.99,
+                    "inStock": true
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "ProductElasticCest",
+        "name": "testValidationFailsWithSkuTooShort",
+        "model": "Product",
+        "schema": "{\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 20}, \"price\": {\"type\": \"number\", \"minimum\": 0}, \"inStock\": {\"type\": \"boolean\"}}, \"required\": [\"sku\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "sku": "AB"
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "sku": "AB",
+                    "price": null,
+                    "inStock": null
+                },
+                "errors": {
+                    "sku": [
+                        "Sku must contain at least 3 characters."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "ProductElasticCest",
+        "name": "testValidationFailsWithNegativePrice",
+        "model": "Product",
+        "schema": "{\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 20}, \"price\": {\"type\": \"number\", \"minimum\": 0}, \"inStock\": {\"type\": \"boolean\"}}, \"required\": [\"sku\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "sku": "NEG-001",
+                    "price": -10.0
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "sku": "NEG-001",
+                    "price": -10,
+                    "inStock": null
+                },
+                "errors": {
+                    "price": [
+                        "Price must be no less than 0."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "ProductElasticCest",
+        "name": "testValidationFailsWithMissingRequiredSku",
+        "model": "Product",
+        "schema": "{\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 20}, \"price\": {\"type\": \"number\", \"minimum\": 0}, \"inStock\": {\"type\": \"boolean\"}}, \"required\": [\"sku\"]}",
+        "steps": [
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "sku": null,
+                    "price": null,
+                    "inStock": null
+                },
+                "errors": {
+                    "sku": [
+                        "Sku cannot be blank.",
+                        "Sku must be a string.",
+                        "Sku must be a string. null given."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "TagElasticCest",
+        "name": "testValidationPassesWithValidColor",
+        "model": "Tag",
+        "schema": "{\"type\": \"object\", \"properties\": {\"color\": {\"type\": \"string\", \"pattern\": \"^#[0-9a-fA-F]{6}$\"}, \"description\": {\"type\": \"string\"}}, \"required\": [\"color\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "color": "#abc123"
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "color": "#abc123",
+                    "description": null
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "TagElasticCest",
+        "name": "testValidationFailsWithInvalidColorFormat",
+        "model": "Tag",
+        "schema": "{\"type\": \"object\", \"properties\": {\"color\": {\"type\": \"string\", \"pattern\": \"^#[0-9a-fA-F]{6}$\"}, \"description\": {\"type\": \"string\"}}, \"required\": [\"color\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "color": "not-a-color"
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": "not-a-color",
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color is invalid."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "TagElasticCest",
+        "name": "testValidationFailsWithMissingRequiredColor",
+        "model": "Tag",
+        "schema": "{\"type\": \"object\", \"properties\": {\"color\": {\"type\": \"string\", \"pattern\": \"^#[0-9a-fA-F]{6}$\"}, \"description\": {\"type\": \"string\"}}, \"required\": [\"color\"]}",
+        "steps": [
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": null,
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color cannot be blank.",
+                        "Color must be a string.",
+                        "Color must be a string. null given."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "TagElasticCest",
+        "name": "testValidationFailsWithEmptyColor",
+        "model": "Tag",
+        "schema": "{\"type\": \"object\", \"properties\": {\"color\": {\"type\": \"string\", \"pattern\": \"^#[0-9a-fA-F]{6}$\"}, \"description\": {\"type\": \"string\"}}, \"required\": [\"color\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "color": ""
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": "",
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color cannot be blank.",
+                        "Color is invalid."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "TagElasticCest",
+        "name": "testUpdateElasticPropertyToInvalidValueFailsValidation",
+        "model": "Tag",
+        "schema": "{\"type\": \"object\", \"properties\": {\"color\": {\"type\": \"string\", \"pattern\": \"^#[0-9a-fA-F]{6}$\"}, \"description\": {\"type\": \"string\"}}, \"required\": [\"color\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "color": "#ffffff"
+                }
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "set",
+                {
+                    "color": "invalid"
+                }
+            ],
+            [
+                "update"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": "invalid",
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color is invalid."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "TagElasticCest",
+        "name": "testColorPatternValidation",
+        "model": "Tag",
+        "schema": "{\"type\": \"object\", \"properties\": {\"color\": {\"type\": \"string\", \"pattern\": \"^#[0-9a-fA-F]{6}$\"}, \"description\": {\"type\": \"string\"}}, \"required\": [\"color\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "color": "#000000"
+                }
+            ],
+            [
+                "validate",
+                true
+            ],
+            [
+                "set",
+                {
+                    "color": "#ffffff"
+                }
+            ],
+            [
+                "validate",
+                true
+            ],
+            [
+                "set",
+                {
+                    "color": "#AABBCC"
+                }
+            ],
+            [
+                "validate",
+                true
+            ],
+            [
+                "set",
+                {
+                    "color": "#123abc"
+                }
+            ],
+            [
+                "validate",
+                true
+            ],
+            [
+                "set",
+                {
+                    "color": "#AbCdEf"
+                }
+            ],
+            [
+                "validate",
+                true
+            ],
+            [
+                "set",
+                {
+                    "color": "#fff"
+                }
+            ],
+            [
+                "validate",
+                false
+            ],
+            [
+                "set",
+                {
+                    "color": "#gggggg"
+                }
+            ],
+            [
+                "validate",
+                false
+            ],
+            [
+                "set",
+                {
+                    "color": "ffffff"
+                }
+            ],
+            [
+                "validate",
+                false
+            ],
+            [
+                "set",
+                {
+                    "color": "#1234567"
+                }
+            ],
+            [
+                "validate",
+                false
+            ],
+            [
+                "set",
+                {
+                    "color": "red"
+                }
+            ],
+            [
+                "validate",
+                false
+            ],
+            [
+                "set",
+                {
+                    "color": "#12345"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "color": "#000000",
+                    "description": null
+                },
+                "errors": {}
+            },
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "color": "#ffffff",
+                    "description": null
+                },
+                "errors": {}
+            },
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "color": "#AABBCC",
+                    "description": null
+                },
+                "errors": {}
+            },
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "color": "#123abc",
+                    "description": null
+                },
+                "errors": {}
+            },
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "color": "#AbCdEf",
+                    "description": null
+                },
+                "errors": {}
+            },
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": "#fff",
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color is invalid."
+                    ]
+                }
+            },
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": "#gggggg",
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color is invalid."
+                    ]
+                }
+            },
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": "ffffff",
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color is invalid."
+                    ]
+                }
+            },
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": "#1234567",
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color is invalid."
+                    ]
+                }
+            },
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": "red",
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color is invalid."
+                    ]
+                }
+            },
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "color": "#12345",
+                    "description": null
+                },
+                "errors": {
+                    "color": [
+                        "Color is invalid."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "Measure",
+        "name": "withoutSchema",
+        "model": "TestModel",
+        "schema": null,
+        "steps": [
+            [
+                "validate",
+                true
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {},
+                "errors": {}
+            },
+            {
+                "expected": true,
+                "valid": true,
+                "values": {},
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "Measure",
+        "name": "everyRuleHeld",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"label\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 10, \"pattern\": \"^[a-z]+$\"}, \"email\": {\"type\": \"string\", \"format\": \"email\"}, \"website\": {\"type\": \"string\", \"format\": \"uri\"}, \"ip\": {\"type\": \"string\", \"format\": \"ipv4\"}, \"zip\": {\"type\": \"string\", \"minLength\": 5, \"maxLength\": 5}, \"age\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 10}, \"price\": {\"type\": \"number\", \"minimum\": 0.5}, \"active\": {\"type\": \"boolean\"}, \"status\": {\"type\": \"string\", \"enum\": [\"draft\", \"published\"]}, \"code\": {\"type\": \"string\", \"minLength\": 2}, \"free\": {\"type\": \"string\"}}, \"required\": [\"label\", \"code\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "label": "title",
+                    "email": "user@example.com",
+                    "website": "https://example.com",
+                    "ip": "192.168.1.1",
+                    "zip": "75001",
+                    "age": 5,
+                    "price": 0.5,
+                    "active": true,
+                    "status": "draft",
+                    "code": "AB"
+                }
+            ],
+            [
+                "validate",
+                true
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "label": "title",
+                    "email": "user@example.com",
+                    "website": "https://example.com",
+                    "ip": "192.168.1.1",
+                    "zip": "75001",
+                    "age": 5,
+                    "price": 0.5,
+                    "active": true,
+                    "status": "draft",
+                    "code": "AB",
+                    "free": null
+                },
+                "errors": {}
+            },
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "label": "title",
+                    "email": "user@example.com",
+                    "website": "https://example.com",
+                    "ip": "192.168.1.1",
+                    "zip": "75001",
+                    "age": 5,
+                    "price": 0.5,
+                    "active": true,
+                    "status": "draft",
+                    "code": "AB",
+                    "free": null
+                },
+                "errors": {}
+            }
+        ]
+    },
+    {
+        "cest": "Measure",
+        "name": "everyRuleBroken",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"label\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 10, \"pattern\": \"^[a-z]+$\"}, \"email\": {\"type\": \"string\", \"format\": \"email\"}, \"website\": {\"type\": \"string\", \"format\": \"uri\"}, \"ip\": {\"type\": \"string\", \"format\": \"ipv4\"}, \"zip\": {\"type\": \"string\", \"minLength\": 5, \"maxLength\": 5}, \"age\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 10}, \"price\": {\"type\": \"number\", \"minimum\": 0.5}, \"active\": {\"type\": \"boolean\"}, \"status\": {\"type\": \"string\", \"enum\": [\"draft\", \"published\"]}, \"code\": {\"type\": \"string\", \"minLength\": 2}, \"free\": {\"type\": \"string\"}}, \"required\": [\"label\", \"code\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "label": "A!",
+                    "email": "x",
+                    "website": "y",
+                    "ip": "::1",
+                    "zip": "1",
+                    "age": 11,
+                    "price": 0,
+                    "active": "maybe",
+                    "status": "other"
+                }
+            ],
+            [
+                "validate",
+                false
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "label": "A!",
+                    "email": "x",
+                    "website": "y",
+                    "ip": "::1",
+                    "zip": "1",
+                    "age": 11,
+                    "price": 0,
+                    "active": "maybe",
+                    "status": "other",
+                    "code": null,
+                    "free": null
+                },
+                "errors": {
+                    "label": [
+                        "Label must contain at least 3 characters.",
+                        "Label is invalid."
+                    ],
+                    "email": [
+                        "Email is not a valid email address."
+                    ],
+                    "website": [
+                        "Website is not a valid URL."
+                    ],
+                    "ip": [
+                        "Ip must not be an IPv6 address."
+                    ],
+                    "zip": [
+                        "Zip must contain exactly 5 characters."
+                    ],
+                    "age": [
+                        "Age must be no greater than 10."
+                    ],
+                    "price": [
+                        "Price must be no less than 0.5."
+                    ],
+                    "active": [
+                        "Active must be either \"1\" or \"0\"."
+                    ],
+                    "status": [
+                        "Status is not in the list of acceptable values."
+                    ],
+                    "code": [
+                        "Code cannot be blank.",
+                        "Code must be a string.",
+                        "Code must be a string. null given."
+                    ]
+                }
+            },
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "label": "A!",
+                    "email": "x",
+                    "website": "y",
+                    "ip": "::1",
+                    "zip": "1",
+                    "age": 11,
+                    "price": 0,
+                    "active": "maybe",
+                    "status": "other",
+                    "code": null,
+                    "free": null
+                },
+                "errors": {
+                    "label": [
+                        "Label must contain at least 3 characters.",
+                        "Label is invalid."
+                    ],
+                    "email": [
+                        "Email is not a valid email address."
+                    ],
+                    "website": [
+                        "Website is not a valid URL."
+                    ],
+                    "ip": [
+                        "Ip must not be an IPv6 address."
+                    ],
+                    "zip": [
+                        "Zip must contain exactly 5 characters."
+                    ],
+                    "age": [
+                        "Age must be no greater than 10."
+                    ],
+                    "price": [
+                        "Price must be no less than 0.5."
+                    ],
+                    "active": [
+                        "Active must be either \"1\" or \"0\"."
+                    ],
+                    "status": [
+                        "Status is not in the list of acceptable values."
+                    ],
+                    "code": [
+                        "Code cannot be blank.",
+                        "Code must be a string.",
+                        "Code must be a string. null given."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "Measure",
+        "name": "wrongTypes",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"label\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 10, \"pattern\": \"^[a-z]+$\"}, \"email\": {\"type\": \"string\", \"format\": \"email\"}, \"website\": {\"type\": \"string\", \"format\": \"uri\"}, \"ip\": {\"type\": \"string\", \"format\": \"ipv4\"}, \"zip\": {\"type\": \"string\", \"minLength\": 5, \"maxLength\": 5}, \"age\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 10}, \"price\": {\"type\": \"number\", \"minimum\": 0.5}, \"active\": {\"type\": \"boolean\"}, \"status\": {\"type\": \"string\", \"enum\": [\"draft\", \"published\"]}, \"code\": {\"type\": \"string\", \"minLength\": 2}, \"free\": {\"type\": \"string\"}}, \"required\": [\"label\", \"code\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "label": 12,
+                    "email": true,
+                    "website": 1.5,
+                    "ip": [
+                        "a"
+                    ],
+                    "zip": 75001,
+                    "age": "five",
+                    "price": "free",
+                    "active": [
+                        "a"
+                    ],
+                    "status": 1,
+                    "code": "A"
+                }
+            ],
+            [
+                "validate",
+                false
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": false,
+                "valid": false,
+                "values": {
+                    "label": 12,
+                    "email": true,
+                    "website": 1.5,
+                    "ip": [
+                        "a"
+                    ],
+                    "zip": 75001,
+                    "age": "five",
+                    "price": "free",
+                    "active": [
+                        "a"
+                    ],
+                    "status": 1,
+                    "code": "A",
+                    "free": null
+                },
+                "errors": {
+                    "label": [
+                        "Label must be a string.",
+                        "Label must be a string. int given.",
+                        "Label must be a string. int given."
+                    ],
+                    "email": [
+                        "Email must be a string. bool given."
+                    ],
+                    "website": [
+                        "Website must be a string. float given."
+                    ],
+                    "ip": [
+                        "Ip must be a string. array given."
+                    ],
+                    "zip": [
+                        "Zip must be a string.",
+                        "Zip must be a string. int given."
+                    ],
+                    "age": [
+                        "Age must be an integer."
+                    ],
+                    "price": [
+                        "Price must be a number."
+                    ],
+                    "active": [
+                        "The allowed types for active are integer, float, string, boolean. array given."
+                    ],
+                    "status": [
+                        "Status must be a string.",
+                        "Status is not in the list of acceptable values."
+                    ],
+                    "code": [
+                        "Code must contain at least 2 characters."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "cest": "Measure",
+        "name": "optionalLeftEmpty",
+        "model": "TestModel",
+        "schema": "{\"type\": \"object\", \"properties\": {\"label\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 10, \"pattern\": \"^[a-z]+$\"}, \"email\": {\"type\": \"string\", \"format\": \"email\"}, \"website\": {\"type\": \"string\", \"format\": \"uri\"}, \"ip\": {\"type\": \"string\", \"format\": \"ipv4\"}, \"zip\": {\"type\": \"string\", \"minLength\": 5, \"maxLength\": 5}, \"age\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 10}, \"price\": {\"type\": \"number\", \"minimum\": 0.5}, \"active\": {\"type\": \"boolean\"}, \"status\": {\"type\": \"string\", \"enum\": [\"draft\", \"published\"]}, \"code\": {\"type\": \"string\", \"minLength\": 2}, \"free\": {\"type\": \"string\"}}, \"required\": [\"label\", \"code\"]}",
+        "steps": [
+            [
+                "set",
+                {
+                    "label": "title",
+                    "code": "AB",
+                    "email": "",
+                    "age": null
+                }
+            ],
+            [
+                "validate",
+                true
+            ],
+            [
+                "insert"
+            ],
+            [
+                "load"
+            ],
+            [
+                "validate",
+                true
+            ]
+        ],
+        "verdicts": [
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "label": "title",
+                    "email": "",
+                    "website": null,
+                    "ip": null,
+                    "zip": null,
+                    "age": null,
+                    "price": null,
+                    "active": null,
+                    "status": null,
+                    "code": "AB",
+                    "free": null
+                },
+                "errors": {}
+            },
+            {
+                "expected": true,
+                "valid": true,
+                "values": {
+                    "label": "title",
+                    "email": "",
+                    "website": null,
+                    "ip": null,
+                    "zip": null,
+                    "age": null,
+                    "price": null,
+                    "active": null,
+                    "status": null,
+                    "code": "AB",
+                    "free": null
+                },
+                "errors": {}
+            }
+        ]
+    }
+]
