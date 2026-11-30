@@ -5,5 +5,6 @@
  */
 
 export { ActiveRecordModule } from './active-record.module';
+export { ElasticValidationService } from './elastic-validation.service';
 export { RuleValidator } from './rule-validator';
 export { type IRuleViolation } from './rule-validator.interfaces';
