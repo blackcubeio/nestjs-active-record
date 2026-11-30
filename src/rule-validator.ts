@@ -360,7 +360,7 @@ export class RuleValidator {
     }
 
     /**
-     * A string of a length between the bounds of the rule, in characters
+     * A string of the exact length of the rule, or of a length between its bounds, in characters
      * (`Yiisoft\Validator\Rule\LengthHandler`).
      */
     protected validateLength(property: string, rule: ILengthRule, value: unknown): IRuleViolation | null {
@@ -372,7 +372,9 @@ export class RuleValidator {
         } else {
             const length = [...value].length;
 
-            if (rule.min !== null && length < rule.min) {
+            if (rule.exactly !== null && length !== rule.exactly) {
+                violation = { constraint: IS_LENGTH, message: `${this.label(property)} must contain exactly ${characters(rule.exactly)}.` };
+            } else if (rule.min !== null && length < rule.min) {
                 violation = { constraint: IS_LENGTH, message: `${this.label(property)} must contain at least ${characters(rule.min)}.` };
             } else if (rule.max !== null && length > rule.max) {
                 violation = { constraint: IS_LENGTH, message: `${this.label(property)} must contain at most ${characters(rule.max)}.` };

@@ -46,7 +46,7 @@ const RULES: Record<string, RuleType> = {
 
 /**
  * The rules applied to a value, against what `yiisoft/validator` says of the same value for the same rule.
- * `php-rule-verdicts.json` holds what the PHP gave: 31 properties of a JSON Schema passed through the
+ * `php-rule-verdicts.json` holds what the PHP gave: 36 properties of a JSON Schema passed through the
  * `JsonSchemaRuleMapper` of the PHP, and for each a battery of values. The same properties go through the mapper of
  * `@blackcube/active-record` here.
  */
@@ -91,9 +91,9 @@ describe('RuleValidator', () => {
             .filter(([, property]) => rules(property).map((rule) => rule.rule).join() !== property.rules.map((rule) => RULES[rule]).join())
             .map(([name]) => name);
 
-        expect(Object.keys(measured)).toHaveLength(31);
+        expect(Object.keys(measured)).toHaveLength(36);
         expect(differences).toEqual([]);
-        expect(count(Object.values(RuleType))).toBe(2401);
+        expect(count(Object.values(RuleType))).toBe(2942);
     });
 
     it.each([
@@ -145,7 +145,8 @@ describe('RuleValidator', () => {
         expect(validate({ property: 'p', rule: RuleType.EMAIL, idn: false, skipOnEmpty: true }, 'a')).toBe('isEmail');
         expect(validate({ property: 'p', rule: RuleType.URL, skipOnEmpty: true }, 'a')).toBe('isUrl');
         expect(validate({ property: 'p', rule: RuleType.IP, version: 4, skipOnEmpty: true }, 'a')).toBe('isIp');
-        expect(validate({ property: 'p', rule: RuleType.LENGTH, min: 2, max: null, skipOnEmpty: true }, 'a')).toBe('isLength');
+        expect(validate({ property: 'p', rule: RuleType.LENGTH, min: 2, max: null, exactly: null, skipOnEmpty: true }, 'a')).toBe('isLength');
+        expect(validate({ property: 'p', rule: RuleType.LENGTH, min: null, max: null, exactly: 2, skipOnEmpty: true }, 'a')).toBe('isLength');
         expect(validate({ property: 'p', rule: RuleType.REGEX, pattern: '^b$', skipOnEmpty: true }, 'a')).toBe('matches');
         expect(validate({ property: 'p', rule: RuleType.INTEGER, min: 1, max: 10, skipOnEmpty: true }, 'a')).toBe('isInt');
         expect(validate({ property: 'p', rule: RuleType.INTEGER, min: 1, max: 10, skipOnEmpty: true }, 0)).toBe('min');
