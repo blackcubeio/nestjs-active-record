@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { type AbstractElasticActiveRecord, ElasticRulesManager } from '@blackcube/active-record';
+import { type AbstractElasticActiveRecord, ElasticRulesManager } from '@blackcube/nodejs-active-record';
 import { Injectable, Logger } from '@nestjs/common';
 import { ValidationError } from 'class-validator';
 import { RuleValidator } from './rule-validator';

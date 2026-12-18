@@ -1,7 +1,7 @@
 {
     "name": "@blackcube/nestjs-active-record",
     "version": "1.0.0-beta01",
-    "description": "Blackcube NestJS active record: the validation rules of an Elastic model of @blackcube/active-record applied by class-validator, errors by property",
+    "description": "Blackcube NestJS active record: the validation rules of an Elastic model of @blackcube/nodejs-active-record applied by class-validator, errors by property",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
     "type": "module",
@@ -19,12 +19,12 @@
         "dist"
     ],
     "dependencies": {
-        "@blackcube/active-record": "^1.0.0-beta01",
-        "@blackcube/php-compat": "^1.0.0-beta09",
+        "@blackcube/nodejs-active-record": "^1.0.0-beta01",
+        "@blackcube/nodejs-php-compat": "^1.0.0-beta09",
         "class-validator": "^0.15.1"
     },
     "devDependencies": {
-        "@blackcube/query": "^1.0.0-beta01",
+        "@blackcube/nodejs-query": "^1.0.0-beta01",
         "@nestjs/common": "^12.1.3",
         "@nestjs/core": "^12.1.3",
         "@nestjs/testing": "^12.1.3",

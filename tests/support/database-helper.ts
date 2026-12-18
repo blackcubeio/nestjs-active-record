@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Connection } from '@blackcube/query';
+import { Connection } from '@blackcube/nodejs-query';
 
 /**
  * Whether the suite has a test database: `DB_URL`, read from `.env` (see `.env.example`).
