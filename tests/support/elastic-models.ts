@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { AbstractElasticActiveRecord, AbstractElasticQuery, type IModelSource } from '@blackcube/active-record';
+import { AbstractElasticActiveRecord, AbstractElasticQuery, type IModelSource } from '@blackcube/nodejs-active-record';
 
 /**
  * The properties of a model that TypeScript does not know: its elastic properties, read and written by their name.

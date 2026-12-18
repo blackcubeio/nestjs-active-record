@@ -47,7 +47,7 @@ Two rules of the same constraint name on one property keep the last message (`:6
 
 ## Rules
 
-The rules are the plain objects of `@blackcube/active-record` (`RuleType`, see its `llm-doc/elastic.md`). Every rule but `required` has `skipOnEmpty`: when `true` (the property is not required), `null`, an empty string and an empty list are not validated.
+The rules are the plain objects of `@blackcube/nodejs-active-record` (`RuleType`, see its `llm-doc/elastic.md`). Every rule but `required` has `skipOnEmpty`: when `true` (the property is not required), `null`, an empty string and an empty list are not validated.
 
 Measured on the build, 2026-12-09 (`new RuleValidator().validate(property, rule, value)`):
 

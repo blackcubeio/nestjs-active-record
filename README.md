@@ -1,6 +1,6 @@
 # @blackcube/nestjs-active-record
 
-The validation of the models of `@blackcube/active-record` in a NestJS application: the elastic properties of a
+The validation of the models of `@blackcube/nodejs-active-record` in a NestJS application: the elastic properties of a
 model are validated against the rules of its JSON Schema, and the errors come back by property, as
 `ValidationError` of `class-validator`. A value is valid here when it is valid for `yiisoft/validator` in the PHP,
 and the message is the same.
@@ -8,7 +8,7 @@ and the message is the same.
 ## Installation
 
 ```bash
-npm install @blackcube/nestjs-active-record @blackcube/active-record @blackcube/query
+npm install @blackcube/nestjs-active-record @blackcube/nodejs-active-record @blackcube/nodejs-query
 ```
 
 `@nestjs/common` and `@nestjs/core` are peer dependencies.
@@ -29,7 +29,7 @@ export class CatalogModule {
 ```
 
 The module gives `ElasticValidationService` and `RuleValidator`. It does not set the connection of the models: it
-is the one `@blackcube/active-record` is given (`ConnectionProvider.set()`).
+is the one `@blackcube/nodejs-active-record` is given (`ConnectionProvider.set()`).
 
 ## Validating a model
 
@@ -77,7 +77,7 @@ With the schema `{ sku: { type: 'string', minLength: 3, maxLength: 20 }, price: 
 
 ## Rules
 
-The rules are the ones `@blackcube/active-record` builds from the JSON Schema of the model
+The rules are the ones `@blackcube/nodejs-active-record` builds from the JSON Schema of the model
 (`ElasticRulesManager`). A property the schema does not require is validated only when it has a value: `null`, an
 empty string and an empty list are skipped.
 
@@ -112,7 +112,7 @@ send strings:
 `RuleValidator` applies one rule to one value, and gives `null` when the value holds it:
 
 ```typescript
-import { RuleType } from '@blackcube/active-record';
+import { RuleType } from '@blackcube/nodejs-active-record';
 
 ruleValidator.validate('price', { property: 'price', rule: RuleType.INTEGER, min: 1, max: null, skipOnEmpty: true }, 0);
 // { constraint: 'min', message: 'Price must be no less than 1.' }

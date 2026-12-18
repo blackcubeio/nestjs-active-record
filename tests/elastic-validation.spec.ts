@@ -5,8 +5,8 @@
  */
 
 import 'reflect-metadata';
-import { ConnectionProvider, ElasticSchema, ElasticSchemaCache } from '@blackcube/active-record';
-import type { Connection } from '@blackcube/query';
+import { ConnectionProvider, ElasticSchema, ElasticSchemaCache } from '@blackcube/nodejs-active-record';
+import type { Connection } from '@blackcube/nodejs-query';
 import { type INestApplicationContext, Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { ValidationError } from 'class-validator';
