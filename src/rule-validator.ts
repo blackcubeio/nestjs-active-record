@@ -26,7 +26,7 @@ import {
     phpIterableValues,
     phpNumber,
     phpTrim,
-} from '@blackcube/php-js-toolkit';
+} from '@blackcube/php-compat';
 import { Injectable } from '@nestjs/common';
 import {
     IS_BOOLEAN,

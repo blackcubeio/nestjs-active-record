@@ -20,7 +20,7 @@
     ],
     "dependencies": {
         "@blackcube/active-record": "^1.0.0-beta01",
-        "@blackcube/php-js-toolkit": "^1.0.0-beta09",
+        "@blackcube/php-compat": "^1.0.0-beta09",
         "class-validator": "^0.15.1"
     },
     "devDependencies": {
