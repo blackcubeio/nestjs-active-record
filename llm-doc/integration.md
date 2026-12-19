@@ -3,12 +3,12 @@
 ## Split
 
 - Package: `ActiveRecordModule` and its two services.
-- Caller: sets the connection of the models (`ConnectionProvider.set()` of `@blackcube/nodejs-active-record`), imports the module where it validates elastic models, decides what the errors become.
+- Caller: sets the connection of the models (`ConnectionProvider.set()` of `@blackcube/active-record`), imports the module where it validates elastic models, decides what the errors become.
 
 ## Installation
 
 ```bash
-npm install @blackcube/nestjs-active-record @blackcube/nodejs-active-record @blackcube/nodejs-query class-validator
+npm install @blackcube/nestjs-active-record @blackcube/active-record @blackcube/query class-validator
 ```
 
 `@nestjs/common` and `class-validator` are peer dependencies (`package.json:54-57`): the `ValidationError` objects `validate()` returns are built with the `class-validator` of the application, so its `instanceof ValidationError` holds. Only that class of `class-validator` is used. `@nestjs/core` is not needed by the package, only by its tests.
@@ -32,7 +32,7 @@ export class CatalogModule {
 ```
 
 - No `forRoot()`, no option, not global: import it in each module that injects `ElasticValidationService` or `RuleValidator` (`src/active-record.module.ts:19-31`).
-- `ElasticRulesManager` is provided inside the module and not exported: take the rules themselves from `@blackcube/nodejs-active-record` (`new ElasticRulesManager().getRules(model)`).
+- `ElasticRulesManager` is provided inside the module and not exported: take the rules themselves from `@blackcube/active-record` (`new ElasticRulesManager().getRules(model)`).
 
 ## Connection
 
@@ -64,7 +64,7 @@ ConnectionProvider.set(new Connection({ url, tablePrefix }));
 
 | PHP | Here |
 |---|---|
-| `ElasticRulesManager::getRules()` gives `yiisoft/validator` rules, applied by its `Validator` | plain rules of `@blackcube/nodejs-active-record`, applied by `RuleValidator` |
+| `ElasticRulesManager::getRules()` gives `yiisoft/validator` rules, applied by its `Validator` | plain rules of `@blackcube/active-record`, applied by `RuleValidator` |
 | `Result` with errors by property path | `ValidationError[]` of `class-validator` |
 | synchronous | `validate()` is a promise |
 | the messages of `yiisoft/validator` | the same messages, in English; translating them belongs to the application |

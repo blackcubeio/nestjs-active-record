@@ -1,6 +1,6 @@
 # @blackcube/nestjs-active-record
 
-The validation of the models of `@blackcube/nodejs-active-record` in a NestJS application: the elastic properties of a
+The validation of the models of `@blackcube/active-record` in a NestJS application: the elastic properties of a
 model are validated against the rules of its JSON Schema, and the errors come back by property, as `ValidationError`
 of `class-validator`. A value is valid here when it is valid for `yiisoft/validator` in the PHP, and the message is the
 same.
@@ -11,7 +11,7 @@ package.
 ## Installation
 
 ```bash
-npm install @blackcube/nestjs-active-record @blackcube/nodejs-active-record @blackcube/nodejs-query class-validator
+npm install @blackcube/nestjs-active-record @blackcube/active-record @blackcube/query class-validator
 ```
 
 ## Usage
@@ -39,7 +39,7 @@ const errors = await this.elasticValidationService.validate(product);
 | `ElasticValidationService` | `validate(model)`: the errors of the elastic properties of a model, by property | [docs/validation.md](docs/validation.md) |
 | `RuleValidator` | `validate(property, rule, value)`: one rule on one value | [docs/validation.md](docs/validation.md) |
 
-The module does not set the connection of the models: it is the one `@blackcube/nodejs-active-record` is given, see
+The module does not set the connection of the models: it is the one `@blackcube/active-record` is given, see
 [docs/installation.md](docs/installation.md).
 
 ## Tests

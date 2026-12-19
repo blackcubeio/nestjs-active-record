@@ -15,7 +15,7 @@ import {
     type IRegexRule,
     type IRule,
     RuleType,
-} from '@blackcube/nodejs-active-record';
+} from '@blackcube/active-record';
 import {
     isPhpEqual,
     isPhpInteger,
@@ -26,7 +26,7 @@ import {
     phpIterableValues,
     phpNumber,
     phpTrim,
-} from '@blackcube/nodejs-php-compat';
+} from '@blackcube/php-compat';
 import { Injectable } from '@nestjs/common';
 import {
     IS_BOOLEAN,
@@ -110,7 +110,7 @@ const LABEL_MAX = 63;
 const DOMAIN_MAX = 253;
 
 /**
- * Applies a validation rule of `@blackcube/nodejs-active-record` to a value, and says what `yiisoft/validator` says of it
+ * Applies a validation rule of `@blackcube/active-record` to a value, and says what `yiisoft/validator` says of it
  * in the PHP: the same verdict, the same message. The constraint is named as `class-validator` names it.
  *
  *     ruleValidator.validate('price', { property: 'price', rule: RuleType.INTEGER, min: 1, max: null, skipOnEmpty: true }, 0);
