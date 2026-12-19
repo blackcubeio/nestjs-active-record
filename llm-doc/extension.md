@@ -34,7 +34,7 @@ The messages are built in English inside each `validate…()` method: translate 
 
 | Element | Reason |
 |---|---|
-| a new rule type | `RuleValidator.validate()` dispatches on the eleven `RuleType` of `@blackcube/nodejs-active-record`; another name gives `null` (no violation). A rule the JSON Schema cannot express is validated by the application |
+| a new rule type | `RuleValidator.validate()` dispatches on the eleven `RuleType` of `@blackcube/active-record`; another name gives `null` (no violation). A rule the JSON Schema cannot express is validated by the application |
 | the module | no option, no `forRoot()`: nothing to configure |
 | the patterns of `email`, `url`, `ip` | module constants ported from `yiisoft/validator` (`src/rule-validator.ts:53-110`) |
-| the source of the rules | `ElasticRulesManager` of `@blackcube/nodejs-active-record`, from the JSON Schema of the model |
+| the source of the rules | `ElasticRulesManager` of `@blackcube/active-record`, from the JSON Schema of the model |

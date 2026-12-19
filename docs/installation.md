@@ -3,11 +3,11 @@
 ## npm
 
 ```bash
-npm install @blackcube/nestjs-active-record @blackcube/nodejs-active-record @blackcube/nodejs-query class-validator
+npm install @blackcube/nestjs-active-record @blackcube/active-record @blackcube/query class-validator
 ```
 
 Peer dependencies: `@nestjs/common` `^12.1.3` and `class-validator` `^0.15.1` — the `ValidationError` the service
-returns is the application's. `@blackcube/nodejs-active-record` defines the models, `@blackcube/nodejs-query` gives
+returns is the application's. `@blackcube/active-record` defines the models, `@blackcube/query` gives
 their connection.
 
 ## Import the module
@@ -33,12 +33,12 @@ export class CatalogModule {
 
 ## The connection
 
-The module creates no connection: the models use the one `@blackcube/nodejs-active-record` is given, before the first
+The module creates no connection: the models use the one `@blackcube/active-record` is given, before the first
 validation.
 
 ```typescript
-import { ConnectionProvider } from '@blackcube/nodejs-active-record';
-import { Connection } from '@blackcube/nodejs-query';
+import { ConnectionProvider } from '@blackcube/active-record';
+import { Connection } from '@blackcube/query';
 
 ConnectionProvider.set(new Connection({ url: 'mysql://login:password@host:3306/databaseName', tablePrefix: 'app_' }));
 ```

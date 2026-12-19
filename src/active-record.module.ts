@@ -4,16 +4,16 @@
  * @link https://www.blackcube.io
  */
 
-import { ElasticRulesManager } from '@blackcube/nodejs-active-record';
+import { ElasticRulesManager } from '@blackcube/active-record';
 import { Module } from '@nestjs/common';
 import { ElasticValidationService } from './elastic-validation.service';
 import { RuleValidator } from './rule-validator';
 
 /**
- * What `@blackcube/nodejs-active-record` needs of NestJS: the validation of the models with elastic properties. An
+ * What `@blackcube/active-record` needs of NestJS: the validation of the models with elastic properties. An
  * application imports it where it validates such models, and is given `ElasticValidationService`.
  *
- * The module does not set the connection of the models: it is the one `@blackcube/nodejs-active-record` is given
+ * The module does not set the connection of the models: it is the one `@blackcube/active-record` is given
  * (`ConnectionProvider.set()`).
  */
 @Module({
