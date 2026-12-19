@@ -12,7 +12,7 @@
 | Services | `ElasticValidationService` (`validate(model)`), `RuleValidator` (`validate(property, rule, value)`) |
 | Types | `IRuleViolation` (`{ constraint, message }`) |
 | Errors | none of its own: what reading the table schema throws (`QueryError` family) |
-| Requires | `@blackcube/nodejs-active-record` ^1.0.0-beta01, `@blackcube/nodejs-php-compat` ^1.0.0-beta09, `class-validator` ^0.15.1; peers `@nestjs/common` and `@nestjs/core` ^12.1.3 (`package.json`) |
+| Requires | `@blackcube/nodejs-active-record`, `@blackcube/nodejs-php-compat` (`package.json:32-35`); peers `@nestjs/common` ^12.1.3 and `class-validator` ^0.15.1 (`package.json:54-57`) |
 | PHP counterpart | `Elastic\Validator\ElasticRulesManager` applied by `yiisoft/validator` (in the forms of the PHP packages) |
 | License | BSD-3-Clause |
 

@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [Unreleased]
+
+## [1.0.0]
+
+Initial release.
+
+- `ActiveRecordModule`: `ElasticValidationService` and `RuleValidator`, no option.
+- `ElasticValidationService.validate(model)`: the elastic properties of a model of `@blackcube/nodejs-active-record`
+  validated against the rules of its JSON Schema, one `ValidationError` of `class-validator` for each property in
+  error.
+- `RuleValidator.validate(property, rule, value)`: the eleven rules of `@blackcube/nodejs-active-record` (`required`,
+  `string`, `email`, `url`, `ip`, `length`, `regex`, `integer`, `number`, `boolean`, `in`), with the verdict and the
+  message of `yiisoft/validator`.
+- Peer dependencies: `@nestjs/common`, `class-validator`.
+- Documentation: `docs/` for developers, `llm-doc/` for LLMs, shipped in the package.
+- Tested against what the PHP gave for the same rules, the same values and the same models, from the measurements of
+  `tests/support/fixtures`.
