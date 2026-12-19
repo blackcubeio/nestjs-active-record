@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { type IRule, JsonSchemaRuleMapper, RuleType } from '@blackcube/nodejs-active-record';
+import { type IRule, JsonSchemaRuleMapper, RuleType } from '@blackcube/active-record';
 import { RuleValidator } from '../src/rule-validator';
 import { fixture } from './support/fixture-helper';
 
@@ -48,7 +48,7 @@ const RULES: Record<string, RuleType> = {
  * The rules applied to a value, against what `yiisoft/validator` says of the same value for the same rule.
  * `php-rule-verdicts.json` holds what the PHP gave: 36 properties of a JSON Schema passed through the
  * `JsonSchemaRuleMapper` of the PHP, and for each a battery of values. The same properties go through the mapper of
- * `@blackcube/nodejs-active-record` here.
+ * `@blackcube/active-record` here.
  */
 describe('RuleValidator', () => {
     const ruleValidator = new RuleValidator();

@@ -44,7 +44,7 @@ With the schema `{ sku: { type: 'string', minLength: 3, maxLength: 20 }, price: 
 
 ## The rules
 
-The rules are the ones `@blackcube/nodejs-active-record` builds from the JSON Schema of the model
+The rules are the ones `@blackcube/active-record` builds from the JSON Schema of the model
 (`ElasticRulesManager`). A property the schema does not require is validated only when it has a value: `null`, an
 empty string and an empty list are skipped.
 
@@ -84,7 +84,7 @@ The messages are in English, the name of the property first, its first letter in
 `RuleValidator` applies one rule to one value, and gives `null` when the value holds it:
 
 ```typescript
-import { RuleType } from '@blackcube/nodejs-active-record';
+import { RuleType } from '@blackcube/active-record';
 
 ruleValidator.validate('price', { property: 'price', rule: RuleType.INTEGER, min: 1, max: null, skipOnEmpty: true }, 0);
 // { constraint: 'min', message: 'Price must be no less than 1.' }
