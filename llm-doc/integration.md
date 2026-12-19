@@ -8,10 +8,10 @@
 ## Installation
 
 ```bash
-npm install @blackcube/nestjs-active-record @blackcube/nodejs-active-record @blackcube/nodejs-query
+npm install @blackcube/nestjs-active-record @blackcube/nodejs-active-record @blackcube/nodejs-query class-validator
 ```
 
-`@nestjs/common` and `@nestjs/core` are peer dependencies. `class-validator` comes with the package; only its `ValidationError` class is used.
+`@nestjs/common` and `class-validator` are peer dependencies (`package.json:54-57`): the `ValidationError` objects `validate()` returns are built with the `class-validator` of the application, so its `instanceof ValidationError` holds. Only that class of `class-validator` is used. `@nestjs/core` is not needed by the package, only by its tests.
 
 ## Module
 
@@ -50,12 +50,13 @@ ConnectionProvider.set(new Connection({ url, tablePrefix }));
 
 ## Build and tests
 
-| Script | Does |
+| Script (`package.json:58-65`) | Does |
 |---|---|
 | `npm run build` | `dist/index.cjs`, `dist/index.es.js`, `dist/types/` |
 | `npm test` | Jest in ES-module mode |
+| `npm publish` | `prepublishOnly`: `npm run build` first, so the published `dist/` is built from the published `src/` |
 
-- 3 spec files, 27 tests on 2026-12-08.
+- 3 spec files, 27 tests on 2026-12-19.
 - Fixtures (`tests/support/fixtures/`): `php-rule-verdicts.json` (what `yiisoft/validator` answered for the same rules and values), `php-model-verdicts.json` (the same for whole models). A fixture is a measurement: never edit one to make a test pass.
 - The cases that validate a model read and write a database: `DB_URL` and `DB_TABLE_PREFIX`, in `.env` or in the environment. They create and drop tables of their own, named `nodeNest…`; without `DB_URL` they are skipped.
 
