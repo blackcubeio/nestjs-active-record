@@ -42,6 +42,13 @@ const errors = await this.elasticValidationService.validate(product);
 The module does not set the connection of the models: it is the one `@blackcube/active-record` is given, see
 [docs/installation.md](docs/installation.md).
 
+## Related packages
+
+| Package | |
+|---|---|
+| [`blackcube/active-record`](https://packagist.org/packages/blackcube/active-record) ([GitHub](https://github.com/blackcubeio/active-record)) | the PHP original of the models |
+| [`@blackcube/active-record`](https://www.npmjs.com/package/@blackcube/active-record) ([GitHub](https://github.com/blackcubeio/nodejs-active-record)) | the models this package validates, for Node |
+
 ## Tests
 
 `npm test`: what the PHP gave for the same rules, the same values and the same models, from the measurements of
