@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-31
+
+### Changed
+
+- `package.json` declares its keywords: `nestjs`, `active-record`, `validation`, `class-validator`, `blackcube`.
+- `@blackcube/active-record`, `@blackcube/php-compat` and `@blackcube/query` are required in `^1.0`.
+
 ## [1.0.1] - 2026-12-19
 
 ### Fixed
